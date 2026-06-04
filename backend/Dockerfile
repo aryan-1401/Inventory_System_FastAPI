@@ -16,5 +16,5 @@ COPY . .
 
 EXPOSE 8000
 
-# Run Uvicorn relative to the workspace path where app/ lives
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Render sets PORT; default 8000 for local Docker Compose
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
